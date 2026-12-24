@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sticky-bash"
+version = "0.1.0"
+description = "A terminal wrapper that pins the current Bash command line while you scroll through output."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pyte>=0.8.1,<1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+sticky-bash = "sticky_bash.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sticky_bash*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
