@@ -1,3 +1,9 @@
+<div align="center">
+
+<img src="assets/sticky-bash-banner.png" alt="Sticky-bash - A Better Terminal for Developers" width="100%">
+
+</div>
+
 # sticky-bash
 
 `sticky-bash` is a small terminal wrapper that runs a real interactive shell session (Bash by default, or zsh with `--shell zsh`) and keeps the line you are currently editing pinned at the bottom of the screen while you scroll through older output.
@@ -105,14 +111,14 @@ Run `sticky-bash --help` for the complete option list.
 
 ### Keys
 
-| Input | Action |
-| --- | --- |
-| `PageUp` | Scroll one page into scrollback (works with modifiers and `Shift+PageUp` variants). |
-| `PageDown` | Scroll one page toward the live view. |
-| Mouse wheel up/down | Scroll three lines through scrollback. |
-| `F6` | Jump back to the live view. |
-| `Ctrl+Shift+End` | Jump back to the live view (for terminals that send `CSI 1;6 F`). |
-| Everything else | Forwarded unchanged to the shell or foreground program. |
+| Input               | Action                                                                              |
+| ------------------- | ----------------------------------------------------------------------------------- |
+| `PageUp`            | Scroll one page into scrollback (works with modifiers and `Shift+PageUp` variants). |
+| `PageDown`          | Scroll one page toward the live view.                                               |
+| Mouse wheel up/down | Scroll three lines through scrollback.                                              |
+| `F6`                | Jump back to the live view.                                                         |
+| `Ctrl+Shift+End`    | Jump back to the live view (for terminals that send `CSI 1;6 F`).                   |
+| Everything else     | Forwarded unchanged to the shell or foreground program.                             |
 
 `PageUp`, `PageDown`, and the wheel are only intercepted on the normal screen. Inside a full-screen program they are passed to that program, and mouse events are passed through once the program enables mouse reporting. `F6` and `Ctrl+Shift+End` are also passed through on the alternate screen.
 
@@ -178,20 +184,20 @@ Static checks can be run with `ruff check sticky_bash tests sticky-bash` if `ruf
 
 ### Source layout
 
-| File | Role |
-| --- | --- |
-| `sticky_bash/cli.py` | Argument parsing, TTY checks, shell resolution, child environment. |
-| `sticky_bash/app.py` | `select` event loop, signals, input events, output decoding, resize, mode mirroring. |
-| `sticky_bash/pty_session.py` | PTY spawn, non-blocking I/O, window size, termination. |
-| `sticky_bash/screen.py` | `pyte.Screen` subclass with scrollback and alternate-screen isolation. |
-| `sticky_bash/keys.py` | Incremental escape-sequence and paste-aware input parser. |
-| `sticky_bash/locales.py` | UTF-8 locale discovery and activation for curses and the child shell. |
-| `sticky_bash/ui.py` | Curses renderer, colors, pinned footer, scroll math. |
-| `sticky-bash` | Source-checkout launcher script. |
-| `tests/pty_harness.py` | Reusable outer-terminal PTY harness for end-to-end tests. |
-| `tests/test_compatibility.py` | Portability matrix for shells, terminals, sizes, locales, and tmux. |
-| `tests/` | Unit tests and PTY integration tests. |
-| `COMPATIBILITY.md` | Test matrix, results, limitations, and manual terminal checklist. |
+| File                          | Role                                                                                 |
+| ----------------------------- | ------------------------------------------------------------------------------------ |
+| `sticky_bash/cli.py`          | Argument parsing, TTY checks, shell resolution, child environment.                   |
+| `sticky_bash/app.py`          | `select` event loop, signals, input events, output decoding, resize, mode mirroring. |
+| `sticky_bash/pty_session.py`  | PTY spawn, non-blocking I/O, window size, termination.                               |
+| `sticky_bash/screen.py`       | `pyte.Screen` subclass with scrollback and alternate-screen isolation.               |
+| `sticky_bash/keys.py`         | Incremental escape-sequence and paste-aware input parser.                            |
+| `sticky_bash/locales.py`      | UTF-8 locale discovery and activation for curses and the child shell.                |
+| `sticky_bash/ui.py`           | Curses renderer, colors, pinned footer, scroll math.                                 |
+| `sticky-bash`                 | Source-checkout launcher script.                                                     |
+| `tests/pty_harness.py`        | Reusable outer-terminal PTY harness for end-to-end tests.                            |
+| `tests/test_compatibility.py` | Portability matrix for shells, terminals, sizes, locales, and tmux.                  |
+| `tests/`                      | Unit tests and PTY integration tests.                                                |
+| `COMPATIBILITY.md`            | Test matrix, results, limitations, and manual terminal checklist.                    |
 
 ## Example session
 
