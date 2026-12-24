@@ -69,6 +69,8 @@ Start a wrapped Bash session:
 sticky-bash
 ```
 
+Exit a session the same way you exit the underlying shell: type `exit` and press Enter, or press `Ctrl+D` on an empty prompt. `sticky-bash` restores your terminal state and returns you to your previous shell.
+
 The shell runs with the same current directory and environment as the launcher. Its `TERM` is set to `xterm-256color`, `COLORTERM` to `truecolor`, and `TERM_PROGRAM` to `sticky-bash` so the child sees a known terminal identity. If the effective inherited locale is the plain `C` locale (from `LANG` or an explicit `LC_ALL=C`), it is replaced with an installed UTF-8 locale, preferring `C.UTF-8`, so the renderer, Readline/ZLE, and prompts use UTF-8.
 
 ### Using zsh
