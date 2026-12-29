@@ -219,4 +219,4 @@ LIVE | prompt>
 
 ## License
 
-No license has been specified for this checkout. Add one before distributing it.
+MIT License.
